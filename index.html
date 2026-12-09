@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="张博士的 Qoder 会话任务只读快照：状态、进度、ETA 与统计驾驶舱。">
+<title>张博士的Qoder任务工作台</title>
+<link rel="stylesheet" href="./style.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="dot on" id="live-dot"></span>
+    <h1>张博士的Qoder任务工作台</h1>
+    <span class="sub" id="snapshot-time">快照加载中…</span>
+  </div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="搜索标题 / 项目" autocomplete="off">
+    <select id="lane-filter" aria-label="泳道筛选">
+      <option value="">全部泳道</option>
+      <option value="project">项目会话</option>
+      <option value="automation">后台/自动化</option>
+      <option value="scheduled">定时任务</option>
+    </select>
+    <button id="refresh">刷新快照</button>
+  </div>
+</header>
+<section class="cockpit">
+  <div class="notice">云端只读快照，可随时访问；状态修改、文件打开和逐 turn 实时明细请使用本机工作台。</div>
+  <div class="tiles" id="tiles"></div>
+  <div class="charts">
+    <div class="chart-card"><h3>状态分布</h3><div class="chart" id="chart-status"></div></div>
+    <div class="chart-card"><h3>近 21 天 turn 活动</h3><div class="chart" id="chart-daily"></div></div>
+    <div class="chart-card"><h3>活跃项目 Top10</h3><div class="chart" id="chart-project"></div></div>
+  </div>
+  <p class="rule" id="eta-rule"></p>
+</section>
+<div class="filterbar" id="filterbar"></div>
+<main id="board"><div class="empty">正在载入任务快照…</div></main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="任务详情">
+  <div class="drawer-head"><h2 id="drawer-title">—</h2><button class="close" id="drawer-close" aria-label="关闭">✕</button></div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+<script src="./app.js"></script>
+</body>
+</html>
